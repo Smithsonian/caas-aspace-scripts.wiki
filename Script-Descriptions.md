@@ -16,12 +16,12 @@ Optional information can include, but is not limited to:
 - Screenshots of the script
 
 # Metadata Cleanup Scripts
-## [remove_missingtitles.py](python_scripts/remove_missingtitles.py)
+## [remove_missingtitles.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/remove_missingtitles.py)
 This script takes a CSV of resources and archival objects from every repository with "Missing Title" titles in note 
 lists and removes the title from the metadata, then posts the update to ArchivesSpace
 
 ### Tests:
-- [missingtitles_tests.py](tests/missingtitles_tests.py)
+- [missingtitles_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/missingtitles_tests.py)
 
 ### Requirements:
 - Packages:
@@ -39,14 +39,14 @@ with a list and taking all the data found in `"notes" = [list of notes]`
 - test_data/MissingTitles_BeGone.csv - a csv file containing the URIs of the objects that have "Missing Title" in their
 notes. URIs should be in the 4th spot (`row[3]`)
 
-## [update_znames.py](python_scripts/update_znames.py)
+## [update_znames.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_znames.py)
 
 This script collects all users from ArchivesSpace, parses their usernames to separate any starting with 'z-' and
 ending with '-expired-' into just the text in-between, then updates the username in ArchivesSpace with the new 
 username
 
 ### Tests:
-- [znames_tests.py](tests/znames_tests.py)
+- [znames_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/znames_tests.py)
 
 ### Requirements:
 - Packages:
@@ -57,14 +57,14 @@ username
 - test_data/znames_testdata.py file, with `viewer_user = {ArchivesSpace viewer user metadata}` for testing. Can get this
 from your API by getting a `client.get` request for the `viewer' user in your ArchivesSpace instance.
 
-## [delete_dometadata.py](python_scripts/delete_dometadata.py)
+## [delete_dometadata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/delete_dometadata.py)
 This script iterates through all the digital objects in every repository in SI's ArchivesSpace instance - except Test, 
 Training, and NMAH-AF, parses them for any data in the following fields: agents, dates, extents, languages, notes, 
 and subjects, and then deletes any data within those fields except digitized date and uploads the updated digital 
 object back to ArchivesSpace
 
 ### Tests:
-- [dometadata_tests.py](tests/dometadata_tests.py)
+- [dometadata_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/dometadata_tests.py)
 
 ### Requirements:
 - Packages:
@@ -86,13 +86,13 @@ the dates field (i.e. `dates = []`)
 
 # Reporting Scripts
 
-## [eepa_cameroonreport.py](python_scripts/eepa_cameroonreport.py)
+## [eepa_cameroonreport.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/eepa_cameroonreport.py)
 This script takes CSV files listing specific collections from EEPA repository, extracts the resource URIs listed in
 each CSV, uses the ArchivesSpace API to grab the Abstract or Scope and Contents note from the JSON data, and writes
 the note to the provided CSV in a new column.
 
 ### Tests:
-- [eepacameroon_tests.py](tests/eepacameroon_tests.py)
+- [eepacameroon_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/eepacameroon_tests.py)
 
 ### Requirements:
 - CSV input(s) containing the following columns: ead_id,title,dates,publish,level,extents,uri
@@ -107,7 +107,7 @@ the note to the provided CSV in a new column.
   - Note for the above variables and values: these are for testing. You can get these from your API by running a 
 `client.get` request for resources using their URI and the .json() function to return data in JSON format.
 
-## [identifier_report.py](python_scripts/identifier_report.py)
+## [identifier_report.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/identifier_report.py)
 
 This script reads a CSV containing all the resource and accession identifiers in ArchivesSpace and prints a
 dictionary containing all the unique, non-alphanumeric characters in the identifiers and their counts
@@ -117,7 +117,7 @@ dictionary containing all the unique, non-alphanumeric characters in the identif
   - identifier should be structured like so: "['id_0','id_1','id_2','id_3']"
 
 
-# [new_subjects.py](python_scripts/new_subjects.py)
+# [new_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/new_subjects.py)
 This script creates new subjects from a provided CSV.  It is currently customized to support the needs of NMAI, but
 this hardcoded NMAI metadata can be changed/updated in the future.
 
@@ -138,9 +138,9 @@ this hardcoded NMAI metadata can be changed/updated in the future.
     3. CAREFULLY run script
 - logs directory for storing local log files
 
-## [newsubjects_tests.py](tests/newsubjects_tests.py)
+## [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/newsubjects_tests.py)
 
-Unittests for [newsubjects_tests.py](tests/newsubjects_tests.py)
+Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/newsubjects_tests.py)
 
 #### Requirements:
 - test_data/subjects_testdata.py file, containing the following:
@@ -153,7 +153,7 @@ Unittests for [newsubjects_tests.py](tests/newsubjects_tests.py)
   - new_EMu_ID
 
 
-# [update_subjects.py](python_scripts/update_subjects.py)
+# [update_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_subjects.py)
 This script updates existing ArchivesSpace subjects from a provided CSV.  It is currently customized to support the 
 needs of NMAI, but can be changed/updated in the future.
 
@@ -174,9 +174,9 @@ needs of NMAI, but can be changed/updated in the future.
     3. CAREFULLY run script
 - logs directory for storing local log files
 
-## [updatesubjects_tests.py](tests/updatesubjects_tests.py)
+## [updatesubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatesubjects_tests.py)
 
-Unittests for [updatesubjects_tests.py](tests/updatesubjects_tests.py)
+Unittests for [updatesubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatesubjects_tests.py)
 
 ## Requirements:
 - test_data/subjects_testdata.py file, containing the following:
@@ -189,7 +189,7 @@ Unittests for [updatesubjects_tests.py](tests/updatesubjects_tests.py)
   - new_EMu_ID
 
 
-# [merge_subjects.py](python_scripts/merge_subjects.py)
+# [merge_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/merge_subjects.py)
 This script creates new subjects from a provided CSV.  It is currently customized to support the needs of NMAI, but
 this hardcoded NMAI metadata can be changed/updated in the future.
 
@@ -210,9 +210,9 @@ this hardcoded NMAI metadata can be changed/updated in the future.
     3. CAREFULLY run script
 - logs directory for storing local log files
 
-## [mergesubjects_tests.py](tests/mergesubjects_tests.py)
+## [mergesubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/mergesubjects_tests.py)
 
-Unittests for [mergesubjects_tests.py](tests/mergesubjects_tests.py)
+Unittests for [mergesubjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/mergesubjects_tests.py)
 
 ## Requirements:
 - test_data/subjects_testdata.py file, containing the following:
