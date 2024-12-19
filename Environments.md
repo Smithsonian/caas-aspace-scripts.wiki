@@ -1,21 +1,26 @@
 # Environments
 
-This Wiki page is used to describe our best practices for setting up environments for our scripts to run in.
+This Wiki page is used to describe our best practices for setting up environments for our scripts to run against.
 
 ## General Principles
 
-- 
+- We follow the Twelve Factor App guidelines, specifically the [Config section](https://12factor.net/config) for environment management
 
 ## Best Practices
 
 - Use virtual environments where possible. See [Python Virtual Environments: A Primer](https://realpython.com/python-virtual-environments-a-primer/) for a good introduction on how to set up a virtual environment using your IDE of choice.
-- Currently, we use a secrets.py file to keep track login credentials and test/production URLs for connecting to the ArchivesSpace API. The following are typically included in secrets.py:
+- Use python-dotenv to create 3 .env files: .env.dev, .env.test, and .env.prod. In each, the following should be included:
+  - ASPACE_UN=archivesspace_username
+  - ASPACE_PW=archivesspace_pw
+  - ASPACE_API=url_to_archivesspace_production_api_8089 OR ASPACE_API=url_to_archivesspace_test_api_8089 OR ASPACE_API=url_to_archivesspace_dev_api_4567
+
+- Previously, we used a secrets.py file to keep track login credentials and test/production URLs for connecting to the ArchivesSpace API. The following are typically included in secrets.py:
   - as_un = "archivesspace_username"
   - as_pw = "archivesspace_pw"
   - as_api_prod = "url_to_archivesspace_production_api_8089"
   - as_api_stag = "url_to_archivesspace_test_api_8089"
  
-Additional credentials to connect to the ArchivesSpace database include:
+- Additional credentials you can include in the .env files to connect to the ArchivesSpace database include:
   - as_dbstag_un = "archivesspace_test_database_username"
   - as_dbstag_pw = "archivesspace_test_database_pw"
   - as_dbstag_host = "archivesspace_test_database_hostname"
@@ -25,8 +30,18 @@ Additional credentials to connect to the ArchivesSpace database include:
 ## Environments
 
 - [venv](https://docs.python.org/3/library/venv.html)
-- [python-dotenv](https://pypi.org/project/python-dotenv/)
+- [python-dotenv](https://pypi.org/project/python-dotenv/) (preferred)
 
 ## Code Example
 
-### Example Output
+To import and set a default environment variable, use the following:
+
+```python
+from dotenv import find_dotenv, load_dotenv
+
+# Find  and load environment-specific .env file
+env_file = find_dotenv(f'.env.{os.getenv("ENV", "dev")}')
+load_dotenv(env_file)
+
+archivesspace_instance = ArchivesSpace(os.getenv('ASPACE_API'), os.getenv('ASPACE_UN'), os.getenv('ASPACE_PW'))
+```
