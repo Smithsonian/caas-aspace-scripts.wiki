@@ -116,6 +116,15 @@ dictionary containing all the unique, non-alphanumeric characters in the identif
 - CSV input containing the following columns: id, repo_id, identifier, title, ead_id, recordType
   - identifier should be structured like so: "['id_0','id_1','id_2','id_3']"
 
+## [report_cfchlinkedagents.sql]()
+Retrieves all agent_persons that are linked to in the CFCH repository. Updating this script to another repository is possible by changing the ao.repo_id code to the desired repository.
+
+### Tests:
+There are no tests with this script. Need to research how to test SQL queries or if it's necessary. This query does not modify any data, so testing may not be necessary. I did run it against test before running against prod.
+
+### Requirements:
+- Credentials to the ASpace Test and Prod database
+
 
 # [new_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/new_subjects.py)
 This script creates new subjects from a provided CSV.  It is currently customized to support the needs of NMAI, but
