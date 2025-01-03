@@ -12,6 +12,7 @@ This Wiki page is used to describe our best practices for testing scripts.
 - We currently use Python unittests to build tests for our Python functions. Unittests should be written in a separate file under the `tests` directory.
   - Unittests should have at least one test per function, unless it's `main()`. Tests can test a function on the expected input/output, as well as error handling of unexpected input/output/transformations.
 - Any unittests that generate files as their output should be directed to the test_data directory and be deleted after the unittest is completed.
+- Make sure to use any functions written to utilities.py where possible, as they have tests included in utilities_tests.py that can be run without having to build your own tests.
 
 
 ## Testing Frameworks
