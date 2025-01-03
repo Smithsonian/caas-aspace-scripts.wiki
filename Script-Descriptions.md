@@ -15,6 +15,36 @@ Optional information can include, but is not limited to:
 - Additional context for the script's purpose or design
 - Screenshots of the script
 
+## [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+A compilation of useful functions shared across Python scripts. Included are:
+- ASpaceAPI(aspace_api, aspace_un, aspace_pw) class - handles common functions when working with the API. Connects to the ASnake client upon instantiation.
+  - get_repo_info(self) - Gets all the repository information for an ArchivesSpace instance in a list and assigns it to self.repo_info
+  - get_objects(self, repository_uri, record_type, parameters=('all_ids', True)) - Intakes a repository URI and returns all the digital object IDs as a list for that repository
+  - get_object(self, record_type, object_id, repo_uri='') - Get and return a digital object JSON metadata from its URI
+  - update_object(self, object_uri, updated_json) - Posts the updated JSON metadata for the given object_uri to ArchivesSpace
+- ASpaceDatabase(as_db_un, as_db_pw, as_db_host, as_db_name, as_db_port) class- Handles the connection to and data retrieval from the ArchivesSpace database
+  - connect_db(self) - Connects to the ArchivesSpace test database with credentials provided in local secrets.py file
+  - query_database(self, statement) - Runs a query on the database
+  - close_connection(self) - Closes the cursor and connection to the ArchivesSpace database
+- client_login(as_api, as_un, as_pw) function - Login to the ArchivesSnake client and return client
+- read_csv(csv_file) function - reads a csv file and returns csv_dict, a list of values in rows in the CSV file
+- check_url(url) function - inputs a URL to check and if it returns 200 status code, returns True, otherwise will log and print the error status code
+- record_error(message, status_input) function - Prints and logs an error message and the code/parameters causing the error
+
+### Tests
+- [utilities_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/utilities_tests.py)
+- [test_data.utilities_testdata.py]()
+
+### Requirements:
+- Packages:
+  - [ArchivesSnake](https://github.com/archivesspace-labs/ArchivesSnake)
+  - [csv](https://docs.python.org/3/library/csv.html)
+  - [mysql.connector](https://pypi.org/project/mysql-connector-python/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [requests](https://pypi.org/project/requests/)
+- ArchivesSpace username, password, API URL in a secrets.py file
+- logs directory for storing local log files
+
 # Metadata Cleanup Scripts
 ## [remove_missingtitles.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/remove_missingtitles.py)
 This script takes a CSV of resources and archival objects from every repository with "Missing Title" titles in note 
