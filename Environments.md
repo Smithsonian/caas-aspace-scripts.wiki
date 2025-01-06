@@ -10,9 +10,14 @@ This Wiki page is used to describe our best practices for setting up environment
 
 - Use virtual environments where possible. See [Python Virtual Environments: A Primer](https://realpython.com/python-virtual-environments-a-primer/) for a good introduction on how to set up a virtual environment using your IDE of choice.
 - Use python-dotenv to create 3 .env files: .env.dev, .env.test, and .env.prod. In each, the following should be included:
-  - ASPACE_UN=archivesspace_username
-  - ASPACE_PW=archivesspace_pw
-  - ASPACE_API=url_to_archivesspace_production_api_8089 OR ASPACE_API=url_to_archivesspace_test_api_8089 OR ASPACE_API=url_to_archivesspace_dev_api_4567
+  - as_un=archivesspace_username
+  - as_pw=archivesspace_password
+  - as_uri=url_to_archivesspace_production_api_8089 OR ASPACE_API=url_to_archivesspace_test_api_8089 OR ASPACE_API=url_to_archivesspace_dev_api_4567
+  - db_un=archivesspace_database_username
+  - db_pw=archivesspace_database_password
+  - db_host=archivesspace_database_hostname
+  - db_name=archivesspace_database_name
+  - db_port=archivesspace_port_number
 
 - Previously, we used a secrets.py file to keep track login credentials and test/production URLs for connecting to the ArchivesSpace API. The following are typically included in secrets.py:
   - as_un = "archivesspace_username"
