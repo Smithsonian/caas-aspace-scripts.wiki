@@ -223,7 +223,11 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_EMu_ID
 
 ## [update_locations.py]()
-This script takes a CSV file containing the URIs of locations to be updated - with at least one of the headers labeled URI - and adds a 'owner repo' = {'ref': 'repository/<repo_numer>'} key-value to the location JSON retrieved from the API, then posts the updated JSON to ArchivesSpace
+This script takes a CSV file containing the URIs of locations to be updated and the repository identifier number as script arguments, structured like so: 
+
+`python update_locations.py <filename>.csv <repo_id>`
+
+The CSV should have at least one of the headers labeled URI. The script adds an 'owner repo' = {'ref': 'repository/<repo_numer>'} key-value to the location JSON retrieved from the API, then posts the updated JSON to ArchivesSpace
 
 ### Requirements
 - [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
@@ -233,9 +237,10 @@ This script takes a CSV file containing the URIs of locations to be updated - wi
   - [loguru](https://github.com/Delgan/loguru)
   - [os](https://docs.python.org/3/library/os.html)
   - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
-- logs directory for storing local log files
-- test_data directory for accessing the CSV file and storing jsonlines output file
+- logs directory for storing local log files and storing jsonlines output file
+- test_data directory for accessing the CSV file
 
 ### Tests
 - [updatelocations_tests.py]()
