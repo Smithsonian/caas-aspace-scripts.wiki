@@ -222,7 +222,7 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_scope_note
   - new_EMu_ID
 
-## [update_locations.py]()
+## [update_locations.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/update_locations.py)
 This script takes a CSV file containing the URIs of locations to be updated and the repository identifier number as script arguments, structured like so: 
 
 `python update_locations.py <filename>.csv <repo_id>`
@@ -243,7 +243,7 @@ The CSV should have at least one of the headers labeled URI. The script adds an 
 - test_data directory for accessing the CSV file
 
 ### Tests
-- [updatelocations_tests.py]()
+- [updatelocations_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatelocations_tests.py)
 
 ## [update_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_subjects.py)
 This script updates existing ArchivesSpace subjects from a provided CSV.  It is currently customized to support the 
