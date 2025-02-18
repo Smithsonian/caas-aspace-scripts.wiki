@@ -222,6 +222,27 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_scope_note
   - new_EMu_ID
 
+## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
+This script takes a CSV file containing the URIs or URLs of objects to suppress in the ArchivesSpace staff interface, unpublishes and sets the finding aid status to staff only (for resources). The CSV should have a header row that reads "URI", and you can pass the object's repository identifier number and object type (resources, archival_objects, digital_objects) as script arguments. The script takes the CSV, splits the URI into the ArchivesSpace resource ID, repository ID (if not already supplied) and object type (if not already supplied), grabs the resource JSON data, then passes the data to the update_publish_status function, which modifies the JSON to publish=False and finding_aid_status=staff_only (for resources only). Then it posts the updated JSON to ArchivesSpace and suppresses the record.
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [copy](https://docs.python.org/3/library/copy.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- test_data directory for accessing the CSV file (or anywhere, so long as you copy the path of the file as an argument to the script)
+
+### Tests
+- [suppressobjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/suppressobjects_tests.py)
+- test_data/[suppressobjects_testdata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/suppressobjects_tests.py)
+
 ## [update_locations.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/update_locations.py)
 This script takes a CSV file containing the URIs of locations to be updated and the repository identifier number as script arguments, structured like so: 
 
