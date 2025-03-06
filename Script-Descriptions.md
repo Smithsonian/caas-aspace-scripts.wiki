@@ -222,6 +222,26 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_scope_note
   - new_EMu_ID
 
+## [report_grouppermissions.py]()
+This script generates a spreadsheet report that lists all the permissions in archivesspace by the first row, with each column displaying the permission and each row displaying the user group. If a user group has a permission, it is marked with the text of that permission in the spreadsheet or if not, FALSE. This is to check to make sure permissions are the same for each user group across all repositories.
+
+### Requirements:
+- Packages:
+  - [archivessnake](https://github.com/archivesspace-labs/ArchivesSnake)
+  - [datetime](https://docs.python.org/3/library/datetime.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [mysql-connector](https://pypi.org/project/mysql-connector-python/)
+  - [openpyxl](https://pypi.org/project/openpyxl/)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+
+### [grouppermissions_tests.py]()
+Unittests for [report_grouppermissions.py]()
+
 ## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
 This script takes a CSV file containing the URIs or URLs of objects to suppress in the ArchivesSpace staff interface, unpublishes and sets the finding aid status to staff only (for resources). The CSV should have a header row that reads "URI", and you can pass the object's repository identifier number and object type (resources, archival_objects, digital_objects) as script arguments. The script takes the CSV, splits the URI into the ArchivesSpace resource ID, repository ID (if not already supplied) and object type (if not already supplied), grabs the resource JSON data, then passes the data to the update_publish_status function, which modifies the JSON to publish=False and finding_aid_status=staff_only (for resources only). Then it posts the updated JSON to ArchivesSpace and suppresses the record.
 
