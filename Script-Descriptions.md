@@ -222,7 +222,7 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_scope_note
   - new_EMu_ID
 
-## [report_grouppermissions.py]()
+## [report_grouppermissions.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
 This script generates a spreadsheet report that lists all the permissions in archivesspace by the first row, with each column displaying the permission and each row displaying the user group. If a user group has a permission, it is marked with the text of that permission in the spreadsheet or if not, FALSE. This is to check to make sure permissions are the same for each user group across all repositories.
 
 ### Requirements:
@@ -239,7 +239,7 @@ This script generates a spreadsheet report that lists all the permissions in arc
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
 - logs directory for storing local log files
 
-### [grouppermissions_tests.py]()
+### [grouppermissions_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/grouppermissions_tests.py)
 Unittests for [report_grouppermissions.py]()
 
 ## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
