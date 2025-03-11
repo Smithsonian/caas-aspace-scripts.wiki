@@ -240,7 +240,7 @@ This script generates a spreadsheet report that lists all the permissions in arc
 - logs directory for storing local log files
 
 ### [grouppermissions_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/grouppermissions_tests.py)
-Unittests for [report_grouppermissions.py]()
+Unittests for [report_grouppermissions.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
 
 ## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
 This script takes a CSV file containing the URIs or URLs of objects to suppress in the ArchivesSpace staff interface, unpublishes and sets the finding aid status to staff only (for resources). The CSV should have a header row that reads "URI", and you can pass the object's repository identifier number and object type (resources, archival_objects, digital_objects) as script arguments. The script takes the CSV, splits the URI into the ArchivesSpace resource ID, repository ID (if not already supplied) and object type (if not already supplied), grabs the resource JSON data, then passes the data to the update_publish_status function, which modifies the JSON to publish=False and finding_aid_status=staff_only (for resources only). Then it posts the updated JSON to ArchivesSpace and suppresses the record.
