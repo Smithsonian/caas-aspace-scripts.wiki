@@ -348,7 +348,7 @@ There are no tests with this script. Need to research how to test SQL queries or
 - Credentials to the ASpace Test and Prod database
 
 ## [report_digitalobjecttypes.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_digitalobjecttypes.sql)
-This query counts all the digital objects with digital object types per each repository. It also includes a count of all digital objects without a digital object type per repository. Now with proper 0s, due to count of digital object ids, rather than rows
+This query counts all the digital objects with digital object types per each repository. It also includes a count of all digital objects without a digital object type per repository. Now with proper 0s, due to count of digital object ids, rather than rows.
 
 ### Tests:
 No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
