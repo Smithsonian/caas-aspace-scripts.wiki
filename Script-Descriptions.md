@@ -328,11 +328,31 @@ Unittests for [updatesubjects_tests.py](https://github.com/Smithsonian/caas-aspa
 
 # SQL Scripts
 
-## [report_cfchlinkedagents.sql]()
+## [delete_dometadata_query_union_example.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/delete_dometadata_query_union_example.sql)
+@fordmadox to fill in later
+
+### Tests:
+@fordmadox to fill in later
+
+### Requirements:
+@fordmadox to fill in later
+
+## [report_cfchlinkedagents.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_cfchlinkedagents.sql)
 Retrieves all agent_persons that are linked to in the CFCH repository. Updating this script to another repository is possible by changing the ao.repo_id code to the desired repository.
 
 ### Tests:
 There are no tests with this script. Need to research how to test SQL queries or if it's necessary. This query does not modify any data, so testing may not be necessary. I did run it against test before running against prod.
 
 ### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+## [report_digitalobjecttypes.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_digitalobjecttypes.sql)
+This query counts all the digital objects with digital object types per each repository. It also includes a count of all digital objects without a digital object type per repository. Now with proper 0s, due to count of digital object ids, rather than rows
+
+### Tests:
+No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
+
+### Requirements:
+- MySQL software or terminal
 - Credentials to the ASpace Test and Prod database
