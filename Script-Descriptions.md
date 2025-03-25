@@ -127,6 +127,37 @@ with a list and taking all the data found in `"notes" = [list of notes]`
 - test_data/MissingTitles_BeGone.csv - a csv file containing the URIs of the objects that have "Missing Title" in their
 notes. URIs should be in the 4th spot (`row[3]`)
 
+## [update_agentids.py]()
+This script takes an Excel file, "combined-aspace-agents-edited.xlsx", and uses the "combined and cleaned" sheet, takes the agent link from the "Aspace_link" column, grabs the agent JSON from ArchivesSpace using the API, then adds a new Record ID to the agent, if an existing record ID does not already exist. Non-matching record IDs are logged and the one existing in ArchivesSpace remains. Record IDs are located as columns in the sheet, named "Wikidata_id", "SNAC_id", "LCNAF_id", "ULAN_id", "VIAF_id", and "local". After adding the Record ID to the JSON locally, the script sorts the order of the IDs according to the above and posts the updated agent record via the ArchivesSpace API.
+
+### Script Arguments
+- excelPath: path to Excel input file", type=str
+- objectType: resources/archival_objects/digital_objects, type=str
+- -dR OR --dry-run: runs the script without posting updates to ArchivesSpace printing the expected results, action='store_true'
+- -v OR --version: display script version, version='%(prog)s - Version #.#'
+
+### Tests:
+- [updateagentids_tests.py]()
+Uses data from updateagentids_testdata.py
+
+### Requirements:
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [collections](https://docs.python.org/3/library/collections.html)
+  - [copy](https://docs.python.org/3/library/copy.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pandas](https://pypi.org/project/pandas/)
+    - NOTE: secrets.py file will not work as will cause ImportError: cannot import name randbits when loading pandas. You will need to rename your secrets.py file to something else to get it to work. Make sure NOT to commit or git add the file change and don't let your IDE refactor your project for this change (or it will result in a lot of unnecessary changes to the repo). See first answer to [What does "ImportError: cannot import name randbits" mean?](https://stackoverflow.com/questions/73055157/what-does-importerror-cannot-import-name-randbits-mean).
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+  - [time](https://docs.python.org/3/library/time.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files and the jsonlines file for storing the original agent data
+- test_data directory for accessing the .xlsx file (or anywhere, so long as you copy the path of the file as an argument to the script)
+
+
 ## [update_znames.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_znames.py)
 
 This script collects all users from ArchivesSpace, parses their usernames to separate any starting with 'z-' and
