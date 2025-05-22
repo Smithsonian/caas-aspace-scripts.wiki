@@ -179,6 +179,31 @@ from your API by getting a `client.get` request for the `viewer' user in your Ar
 
 # Repeatable Scripts
 
+## [delete_objects.py]()
+This script takes a CSV of URIs and object type as inputs, grabs all the locations' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. It's recommended to check to see if locations have any top containers associated with them. You can run an SQL query to find any associated top containers such as the following:
+```SQL
+SELECT * FROM top_container_housed_at_rlshp
+WHERE
+location_id in (49324,49338,49323,etc.)
+```
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- CSV file of URIs for objects to delete (or anywhere, so long as you copy the path of the file as an argument to the script)
+- jsonl file for saving data of objects before deletion
+
+### Tests
+- Tests were added for utilities.py delete_object() function.
+
 ## [merge_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/merge_subjects.py)
 This script creates new subjects from a provided CSV.  It is currently customized to support the needs of NMAI, but
 this hardcoded NMAI metadata can be changed/updated in the future.
@@ -320,6 +345,26 @@ The CSV should have at least one of the headers labeled URI. The script adds an 
 
 ### Tests
 - [updatelocations_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatelocations_tests.py)
+
+## [update_refids.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/update_refids.py)
+This script takes a CSV of archival object URIs as inputs, grabs all the archival objects' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and updates the archival objects' update_refid field to True, posting them back to ArchivesSpace which regenerates the refids.
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- CSV file of URIs for objects to update (the path of the file as an argument to the script)
+- jsonl file for saving data of objects before deletion (the path of the file as an argument to the script)
+
+### Tests
+- No tests were added, since the only unique thing this script is doing is changing the `update_refid` field to True in the objects given.
 
 ## [update_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_subjects.py)
 This script updates existing ArchivesSpace subjects from a provided CSV.  It is currently customized to support the 
