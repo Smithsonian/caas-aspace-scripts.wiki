@@ -180,7 +180,9 @@ from your API by getting a `client.get` request for the `viewer' user in your Ar
 # Repeatable Scripts
 
 ## [delete_objects.py]()
-This script takes a CSV of URIs and object type as inputs, grabs all the locations' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. It's recommended to check to see if locations have any top containers associated with them. You can run an SQL query to find any associated top containers such as the following:
+This script takes a CSV of URIs and object type as inputs, grabs all the objects' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. 
+
+It's recommended to check to see if locations have any top containers associated with them. You can run an SQL query to find any associated top containers such as the following:
 ```SQL
 SELECT * FROM top_container_housed_at_rlshp
 WHERE
