@@ -33,7 +33,7 @@ A compilation of useful functions shared across Python scripts. Included are:
 
 ### Tests
 - [utilities_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/utilities_tests.py)
-- [test_data.utilities_testdata.py]()
+- [test_data.utilities_testdata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/test_data/utilities_testdata.py)
 
 ### Requirements:
 - Packages:
@@ -127,7 +127,7 @@ with a list and taking all the data found in `"notes" = [list of notes]`
 - test_data/MissingTitles_BeGone.csv - a csv file containing the URIs of the objects that have "Missing Title" in their
 notes. URIs should be in the 4th spot (`row[3]`)
 
-## [update_agentids.py]()
+## [update_agentids.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_agentids.py)
 This script takes an Excel file, "combined-aspace-agents-edited.xlsx", and uses the "combined and cleaned" sheet, takes the agent link from the "Aspace_link" column, grabs the agent JSON from ArchivesSpace using the API, then adds a new Record ID to the agent, if an existing record ID does not already exist. Non-matching record IDs are logged and the one existing in ArchivesSpace remains. Record IDs are located as columns in the sheet, named "Wikidata_id", "SNAC_id", "LCNAF_id", "ULAN_id", "VIAF_id", and "local". After adding the Record ID to the JSON locally, the script sorts the order of the IDs according to the above and posts the updated agent record via the ArchivesSpace API.
 
 ### Script Arguments
@@ -137,7 +137,7 @@ This script takes an Excel file, "combined-aspace-agents-edited.xlsx", and uses 
 - -v OR --version: display script version, version='%(prog)s - Version #.#'
 
 ### Tests:
-- [updateagentids_tests.py]()
+- [updateagentids_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updateagentids_tests.py)
 Uses data from updateagentids_testdata.py
 
 ### Requirements:
@@ -179,7 +179,7 @@ from your API by getting a `client.get` request for the `viewer' user in your Ar
 
 # Repeatable Scripts
 
-## [delete_objects.py]()
+## [delete_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/delete_objects.py)
 This script takes a CSV of URIs and object type as inputs, grabs all the objects' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. 
 
 It's recommended to check to see if locations have any top containers associated with them. You can run an SQL query to find any associated top containers such as the following:
