@@ -157,6 +157,26 @@ Uses data from updateagentids_testdata.py
 - logs directory for storing local log files and the jsonlines file for storing the original agent data
 - test_data directory for accessing the .xlsx file (or anywhere, so long as you copy the path of the file as an argument to the script)
 
+## [update_coordinates.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_coordinates.py)
+This script finds locations with the label "MapCase" and looks for those that have leading zeros in their indicators such as 01, 02, etc. It then removes the leading zeros for coordinate_1_indicators and searches for and removes leading zeros from coordinate_2_indicators as well. It then posts the updates to those specific locations to ASpace. An SQL query is used to find the appropriate locations.
+
+### Tests:
+- [updatecoordinates_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatecoordinates_tests.py)
+
+### Requirements:
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [copy](https://docs.python.org/3/library/copy.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+  - [time](https://docs.python.org/3/library/time.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files and the jsonlines file for storing the original agent data
+
 
 ## [update_znames.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_znames.py)
 
