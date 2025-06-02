@@ -160,6 +160,23 @@ Uses data from updateagentids_testdata.py
 ## [update_coordinates.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_coordinates.py)
 This script finds locations with the label "MapCase" and looks for those that have leading zeros in their indicators such as 01, 02, etc. It then removes the leading zeros for coordinate_1_indicators and searches for and removes leading zeros from coordinate_2_indicators as well. It then posts the updates to those specific locations to ASpace. An SQL query is used to find the appropriate locations.
 
+### Script arguments
+Call with `python update_coordinates.py <jsonl_filepath>.jsonl <log_folder_path>`
+
+Adjust the SQL query associated with the `find_mapcases` variable, currently as:
+
+```SQL
+SELECT location.id FROM location 
+WHERE 
+  coordinate_1_label = "MapCase" 
+AND 
+  building = "NMAH" 
+AND 
+  coordinate_1_indicator LIKE "0_" 
+ORDER BY 
+  coordinate_1_indicator
+```
+
 ### Tests:
 - [updatecoordinates_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/updatecoordinates_tests.py)
 
