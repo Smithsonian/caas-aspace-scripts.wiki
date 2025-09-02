@@ -217,7 +217,11 @@ from your API by getting a `client.get` request for the `viewer' user in your Ar
 # Repeatable Scripts
 
 ## [delete_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/delete_objects.py)
-This script takes a CSV of URIs and object type as inputs, grabs all the objects' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. 
+This script takes a CSV of URIs and object type as inputs, grabs all the objects' JSON data using the API, saves them to a jsonL file using the jsonl_path input, and then deletes them in ArchivesSpace. Structure the CSV like so:
+| uri         |
+| :--- |
+| /repositories/##/object_type/object_id |
+| /repositories/##/object_type/object_id |
 
 It's recommended to check to see if locations have any top containers associated with them. You can run an SQL query to find any associated top containers such as the following:
 ```SQL
@@ -471,4 +475,3 @@ This query counts all the digital objects with digital object types per each rep
 
 ### Tests:
 No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
-
