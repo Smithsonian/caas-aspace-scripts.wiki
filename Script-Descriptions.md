@@ -47,6 +47,28 @@ A compilation of useful functions shared across Python scripts. Included are:
 
 # One-time Scripts
 
+## [delete_aaadigobjs.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/delete_aaadigobjs.py)
+This script takes a CSV of archival object refIDs and runs each refID through an SQL query, which gets all associated digital objects with that archival object. It then returns the completed digital object URI and adds it to a list. Then it goes through the list of URIs and deletes them from ArchivesSpace using the delete_objects.py script.
+
+### Tests:
+- [deleteaaadigobjs_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/deleteaaadigobjs_tests.py)
+
+### Requirements:
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [csv](https://docs.python.org/3/library/csv.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [subprocess](https://docs.python.org/3/library/subprocess.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- CSV file of archival object refIDs to search for linked digital objects to delete (the path of the file as an argument to the script)
+- jsonl file for saving data of digital objects before deletion (the path of the file as an argument to the script)
+
 ## [delete_dometadata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/delete_dometadata.py)
 This script iterates through all the digital objects in every repository in SI's ArchivesSpace instance - except Test, 
 Training, and NMAH-AF, parses them for any data in the following fields: agents, dates, extents, languages, notes, 
