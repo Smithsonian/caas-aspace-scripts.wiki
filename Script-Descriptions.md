@@ -149,6 +149,25 @@ with a list and taking all the data found in `"notes" = [list of notes]`
 - test_data/MissingTitles_BeGone.csv - a csv file containing the URIs of the objects that have "Missing Title" in their
 notes. URIs should be in the 4th spot (`row[3]`)
 
+## [report_sovatreeview.py]()  //TODO: add later!
+This script finds resource records with a finding aid status of "Publish (sync with EDAN/SOVA)" and that have a published archival object on the highest level component (c01), takes the list of EAD IDs from those resources, and tests them against "https://sova.si.edu/fancytree/", seeing if they return an empty treeview in SOVA. If so, the EAD ID and fancytree URL is logged in a CSV output file.
+
+### Tests:
+- [deleteaaadigobjs_tests.py]()  //TODO: add later!
+
+### Requirements:
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [csv](https://docs.python.org/3/library/csv.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+
 ## [update_agentids.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_agentids.py)
 This script takes an Excel file, "combined-aspace-agents-edited.xlsx", and uses the "combined and cleaned" sheet, takes the agent link from the "Aspace_link" column, grabs the agent JSON from ArchivesSpace using the API, then adds a new Record ID to the agent, if an existing record ID does not already exist. Non-matching record IDs are logged and the one existing in ArchivesSpace remains. Record IDs are located as columns in the sheet, named "Wikidata_id", "SNAC_id", "LCNAF_id", "ULAN_id", "VIAF_id", and "local". After adding the Record ID to the JSON locally, the script sorts the order of the IDs according to the above and posts the updated agent record via the ArchivesSpace API.
 
