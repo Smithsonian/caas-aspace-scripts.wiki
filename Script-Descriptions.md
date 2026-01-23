@@ -168,6 +168,25 @@ This script finds resource records with a finding aid status of "Publish (sync w
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
 - logs directory for storing local log files
 
+## [update_accessrestrictnotes.py]()
+This script takes a CSV containing resource info (Id, resource_uri, updated_access_note) and retrieves the JSON data for any resources whose rows in the CSV contain data in the updated_access_note column. Then, it makes a copy of the resource JSON, updating the accessrestrict note's content with the data found in the updated_access_note cell. Finally, it posts the updated JSON to ArchivesSpace.
+
+### Tests:
+- No tests built, see PR #142
+
+### Requirements:
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [copy](https://docs.python.org/3/library/copy.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+
 ## [update_agentids.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_agentids.py)
 This script takes an Excel file, "combined-aspace-agents-edited.xlsx", and uses the "combined and cleaned" sheet, takes the agent link from the "Aspace_link" column, grabs the agent JSON from ArchivesSpace using the API, then adds a new Record ID to the agent, if an existing record ID does not already exist. Non-matching record IDs are logged and the one existing in ArchivesSpace remains. Record IDs are located as columns in the sheet, named "Wikidata_id", "SNAC_id", "LCNAF_id", "ULAN_id", "VIAF_id", and "local". After adding the Record ID to the JSON locally, the script sorts the order of the IDs according to the above and posts the updated agent record via the ArchivesSpace API.
 
