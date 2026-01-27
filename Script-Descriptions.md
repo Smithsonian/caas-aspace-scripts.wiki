@@ -168,7 +168,7 @@ This script finds resource records with a finding aid status of "Publish (sync w
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
 - logs directory for storing local log files
 
-## [update_accessrestrictnotes.py]()
+## [update_accessrestrictnotes.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_accessrestrictnotes.py)
 This script takes a CSV containing resource info (Id, resource_uri, updated_access_note) and retrieves the JSON data for any resources whose rows in the CSV contain data in the updated_access_note column. Then, it makes a copy of the resource JSON, updating the accessrestrict note's content with the data found in the updated_access_note cell. Finally, it posts the updated JSON to ArchivesSpace.
 
 ### Tests:
