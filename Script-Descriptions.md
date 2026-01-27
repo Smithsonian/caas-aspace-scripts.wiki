@@ -69,7 +69,7 @@ This script takes a CSV of archival object refIDs and runs each refID through an
 - CSV file of archival object refIDs to search for linked digital objects to delete (the path of the file as an argument to the script)
 - jsonl file for saving data of digital objects before deletion (the path of the file as an argument to the script)
 
-## [delete_dometadata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/delete_dometadata.py)
+## [delete_dometadata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/delete_dometadata.py)
 This script iterates through all the digital objects in every repository in SI's ArchivesSpace instance - except Test, 
 Training, and NMAH-AF, parses them for any data in the following fields: agents, dates, extents, languages, notes, 
 and subjects, and then deletes any data within those fields except digitized date and uploads the updated digital 
@@ -96,7 +96,7 @@ ex. 'NMAI.AC.066.ref21.1'
   - `test_digital_object_dates_deleted = dict` JSON data from the same digital object as above but without any data in
 the dates field (i.e. `dates = []`)
 
-## [eepa_cameroonreport.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/eepa_cameroonreport.py)
+## [eepa_cameroonreport.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/eepa_cameroonreport.py)
 This script takes CSV files listing specific collections from EEPA repository, extracts the resource URIs listed in
 each CSV, uses the ArchivesSpace API to grab the Abstract or Scope and Contents note from the JSON data, and writes
 the note to the provided CSV in a new column.
@@ -117,7 +117,7 @@ the note to the provided CSV in a new column.
   - Note for the above variables and values: these are for testing. You can get these from your API by running a 
 `client.get` request for resources using their URI and the .json() function to return data in JSON format.
 
-## [identifier_report.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/identifier_report.py)
+## [identifier_report.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/identifier_report.py)
 
 This script reads a CSV containing all the resource and accession identifiers in ArchivesSpace and prints a
 dictionary containing all the unique, non-alphanumeric characters in the identifiers and their counts
@@ -126,7 +126,7 @@ dictionary containing all the unique, non-alphanumeric characters in the identif
 - CSV input containing the following columns: id, repo_id, identifier, title, ead_id, recordType
   - identifier should be structured like so: "['id_0','id_1','id_2','id_3']"
 
-## [remove_missingtitles.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/remove_missingtitles.py)
+## [remove_missingtitles.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/remove_missingtitles.py)
 This script takes a CSV of resources and archival objects from every repository with "Missing Title" titles in note 
 lists and removes the title from the metadata, then posts the update to ArchivesSpace
 
@@ -149,7 +149,7 @@ with a list and taking all the data found in `"notes" = [list of notes]`
 - test_data/MissingTitles_BeGone.csv - a csv file containing the URIs of the objects that have "Missing Title" in their
 notes. URIs should be in the 4th spot (`row[3]`)
 
-## [report_sovatreeview.py]()  //TODO: add later!
+## [report_sovatreeview.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/report_sovatreeview.py)
 This script finds resource records with a finding aid status of "Publish (sync with EDAN/SOVA)" and that have a published archival object on the highest level component (c01), takes the list of EAD IDs from those resources, and tests them against "https://sova.si.edu/fancytree/", seeing if they return an empty treeview in SOVA. If so, the EAD ID and fancytree URL is logged in a CSV output file.
 
 ### Tests:
@@ -255,7 +255,7 @@ ORDER BY
 - logs directory for storing local log files and the jsonlines file for storing the original agent data
 
 
-## [update_znames.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/update_znames.py)
+## [update_znames.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/one_time_scripts/update_znames.py)
 
 This script collects all users from ArchivesSpace, parses their usernames to separate any starting with 'z-' and
 ending with '-expired-' into just the text in-between, then updates the username in ArchivesSpace with the new 
