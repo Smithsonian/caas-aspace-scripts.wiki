@@ -381,6 +381,32 @@ Unittests for [newsubjects_tests.py](https://github.com/Smithsonian/caas-aspace-
   - new_scope_note
   - new_EMu_ID
 
+### [grouppermissions_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/remove_datetimestamps.py)
+Unittests for [report_grouppermissions.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
+
+## [remove_datetimestamps.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
+This script takes a CSV of archival object URIs with timestamps in their date begin and/or end fields, retrieves the objects using the ASpace API, removes the timestamps, and re-posts the archival objects to ASpace.
+
+The CSV should have the following columns:
+- uri, ex: repositories/27/archival_objects/3938698
+
+### Requirements:
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [copy](https://docs.python.org/3/library/copy.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- jsonl file for storing data for backup
+
+### [removedatetimestamps_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/removedatetimestamps_tests.py)
+Unittests for [remove_datetimestamps.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py), specifically testing the update_date() function.
+
 ## [report_grouppermissions.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
 This script generates a spreadsheet report that lists all the permissions in archivesspace by the first row, with each column displaying the permission and each row displaying the user group. If a user group has a permission, it is marked with the text of that permission in the spreadsheet or if not, FALSE. This is to check to make sure permissions are the same for each user group across all repositories.
 
@@ -397,9 +423,6 @@ This script generates a spreadsheet report that lists all the permissions in arc
   - [sys](https://docs.python.org/3/library/sys.html)
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
 - logs directory for storing local log files
-
-### [grouppermissions_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/grouppermissions_tests.py)
-Unittests for [report_grouppermissions.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/report_grouppermissions.py)
 
 ## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
 This script takes a CSV file containing the URIs or URLs of objects to suppress in the ArchivesSpace staff interface, unpublishes and sets the finding aid status to staff only (for resources). The CSV should have a header row that reads "URI", and you can pass the object's repository identifier number and object type (resources, archival_objects, digital_objects) as script arguments. The script takes the CSV, splits the URI into the ArchivesSpace resource ID, repository ID (if not already supplied) and object type (if not already supplied), grabs the resource JSON data, then passes the data to the update_publish_status function, which modifies the JSON to publish=False and finding_aid_status=staff_only (for resources only). Then it posts the updated JSON to ArchivesSpace and suppresses the record.
