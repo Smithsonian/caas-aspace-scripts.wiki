@@ -424,6 +424,42 @@ This script generates a spreadsheet report that lists all the permissions in arc
 - ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
 - logs directory for storing local log files
 
+## [suppress_edanrecords.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_edanrecords.py)
+This script takes a CSV of EAD IDs and suppresses the records in EDAN, removing them from view in SOVA. Optionally, it can also suppress the resources in ASpace if the resource URI is provided.
+
+The CSV should have the following columns:
+- eadID, ex: NAA.2009-07
+- resourceURI, ex. /repositories/36/resource/12345 (optional - only needed if suppressing records in ASpace)
+
+Arguments:
+- csvPath - path to CSV input file", type=str
+- logFolder - "path to the log folder for storing log files, type=str
+- -sA or --suppress-aspace - suppress the record in ArchivesSpace, action='store_true'
+- -jA or --jwt-algorithm - algorithm for encoding JWT payload. Ex. HS256, type=str
+- -dR or --dry-run - dry run?, action='store_true'
+- --version" - version info
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [datetime](https://docs.python.org/3/library/datetime.html)
+  - [jwt](https://pypi.org/project/jwt/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [requests](https://pypi.org/project/requests/)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- EDAN API, key, ISS, JWTID in the .env.prod file
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- test_data directory for accessing the CSV file (or anywhere, so long as you copy the path of the file as an argument to the script)
+
+### Tests
+- [suppressedanrecords_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/suppressedanrecords_tests.py)
+
+
 ## [suppress_objects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
 This script takes a CSV file containing the URIs or URLs of objects to suppress in the ArchivesSpace staff interface, unpublishes and sets the finding aid status to staff only (for resources). The CSV should have a header row that reads "URI", and you can pass the object's repository identifier number and object type (resources, archival_objects, digital_objects) as script arguments. The script takes the CSV, splits the URI into the ArchivesSpace resource ID, repository ID (if not already supplied) and object type (if not already supplied), grabs the resource JSON data, then passes the data to the update_publish_status function, which modifies the JSON to publish=False and finding_aid_status=staff_only (for resources only). Then it posts the updated JSON to ArchivesSpace and suppresses the record.
 
