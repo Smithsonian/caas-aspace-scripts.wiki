@@ -485,6 +485,34 @@ Type `python suppress_objects.py --help` for more info on commands, including -d
 - [suppressobjects_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/suppressobjects_tests.py)
 - test_data/[suppressobjects_testdata.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/suppressobjects_tests.py)
 
+## [touch_resources.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/suppress_objects.py)
+This script takes a CSV file containing the URIs for resource records to get and post back to ArchivesSpace without updating any data, used to kickstart an update to EDAN/SOVA by updating the system_mtime field.
+
+Structure the CSV like so:
+
+| uri |
+| :--- |
+| repositories/##/resources/object_id |
+| repositories/##/resources/object_id |
+
+Type `python touch_resources.py --help` for more info on commands, including -dR which is a dry run that doesn't execute changes, but spits out what changes will be made once the script runs.
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, API URL in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- test_data directory for accessing the CSV file (or anywhere, so long as you copy the path of the file as an argument to the script)
+
+### Tests
+- N/A
+
 ## [update_locations.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/update_locations.py)
 This script takes a CSV file containing the URIs of locations to be updated and the repository identifier number as script arguments, structured like so: 
 
