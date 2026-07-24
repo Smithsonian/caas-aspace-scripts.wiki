@@ -593,6 +593,25 @@ Unittests for [updatesubjects_tests.py](https://github.com/Smithsonian/caas-aspa
 
 
 # SQL Scripts
+## [aspace_accession_overview_NMAH-AC.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/73d63e256457b620396542196a5a912e09aaded3/sql_scripts/aspace_accession_overview_NMAH-AC.sql)
+Generates a report of all unprocessed accessions for NMAH-AC (20) repository in ArchivesSpace. Some modifications made to include extent information.
+
+### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+### Tests:
+There are no tests with this script, since this is a retrieval only script and is not modified any existing data.
+
+## [aspace_resource_overview_NMAH-AC.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/73d63e256457b620396542196a5a912e09aaded3/sql_scripts/aspace_resource_overview_NMAH-AC.sql)
+Generates a report of all unprocessed resource records for NMAH-AC (20) repository in ArchivesSpace. 
+
+### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+### Tests:
+There are no tests with this script, since this is a retrieval only script and is not modified any existing data.
 
 ## [delete_dometadata_query_union_example.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/delete_dometadata_query_union_example.sql)
 @fordmadox to fill in later
