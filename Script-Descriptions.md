@@ -622,6 +622,16 @@ There are no tests with this script, since this is a retrieval only script and i
 ### Tests:
 @fordmadox to fill in later
 
+## [report_accessrestrict_nmah.sql]()
+Retrieves all collections in NMAH with Conditions Governing Access notes.
+
+### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+### Tests:
+There are no tests with this script. Need to research how to test SQL queries or if it's necessary. This query does not modify any data, so testing may not be necessary. I did run it against test before running against prod.
+
 ## [report_cfchlinkedagents.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_cfchlinkedagents.sql)
 Retrieves all agent_persons that are linked to in the CFCH repository. Updating this script to another repository is possible by changing the ao.repo_id code to the desired repository.
 
