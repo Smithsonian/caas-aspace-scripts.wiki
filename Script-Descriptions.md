@@ -622,7 +622,7 @@ There are no tests with this script, since this is a retrieval only script and i
 ### Tests:
 @fordmadox to fill in later
 
-## [report_accessrestrict_nmah.sql]()
+## [report_accessrestrict_nmah.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_accessrestrict_nmah.sql)
 Retrieves all collections in NMAH with Conditions Governing Access notes.
 
 ### Requirements:
