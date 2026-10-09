@@ -651,3 +651,24 @@ This query counts all the digital objects with digital object types per each rep
 
 ### Tests:
 No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
+
+
+## [report_nmai_linked_agents-agent_person.sql]()
+This query gets all agent_persons linked to NMAI resources and archival objects that have record IDs (authorities such as naf, viaf, wikidata) and that do not have record IDs. The original request for the script asks to exclude agent_persons with wikidata record sources, and commented out is one way to do that (via `ev.value NOT IN ('wikidata')`, but that method was returning results with agents with wikidata sources, so more troubleshooting is needed.
+
+### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+### Tests:
+No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
+
+## [report_nmai_linked_agents-agent_corporate_entities.sql]()
+This query gets all agent_corporate_entities linked to NMAI resources and archival objects that have record IDs (authorities such as naf, viaf, wikidata) and that do not have record IDs. The original request for the script asks to exclude agent_corporate_entities with wikidata record sources, and commented out is one way to do that (via `ev.value NOT IN ('wikidata')`, but that method was returning results with agents with wikidata sources, so more troubleshooting is needed.
+
+### Requirements:
+- MySQL software or terminal
+- Credentials to the ASpace Test and Prod database
+
+### Tests:
+No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
