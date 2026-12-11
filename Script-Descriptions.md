@@ -307,6 +307,27 @@ location_id in (49324,49338,49323,etc.)
 ### Tests
 - Tests were added for utilities.py delete_object() function.
 
+## [get_uris.py]()
+This script takes a CSV of object identifiers (ref_ids (archival_objects), digital_object_ids (digital_objects), ids (for resources)), a path to the output CSV for storing fetched URIs, object type (archival_object, digital_object, resource), and a path to a log folder/directory as inputs. It then does an SQL query searching for the matching object on the identifier provided, returning the result (first result), adds to a list and writes the list to the output CSV.
+
+### Requirements
+- [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
+- Packages:
+  - [argparse](https://pypi.org/project/argparse/)
+  - [csv](https://docs.python.org/3/library/csv.html)
+  - [dotenv](https://pypi.org/project/python-dotenv/)
+  - [loguru](https://github.com/Delgan/loguru)
+  - [os](https://docs.python.org/3/library/os.html)
+  - [pathlib](https://docs.python.org/3/library/pathlib.html)
+  - [sys](https://docs.python.org/3/library/sys.html)
+- ArchivesSpace username, password, database host, name, and port in a .env.dev, .env.test, and .env.prod file
+- logs directory for storing local log files
+- CSV file of identifiers (ref_IDs for archival objects, digital_object_ids for digital objects, ead_ids for resources)
+- Path to a CSV file to write the matched URIs to
+
+### Tests
+- No tests as of 2026-12-11
+
 ## [merge_subjects.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/merge_subjects.py)
 This script creates new subjects from a provided CSV.  It is currently customized to support the needs of NMAI, but
 this hardcoded NMAI metadata can be changed/updated in the future.
