@@ -153,7 +153,7 @@ notes. URIs should be in the 4th spot (`row[3]`)
 This script finds resource records with a finding aid status of "Publish (sync with EDAN/SOVA)" and that have a published archival object on the highest level component (c01), takes the list of EAD IDs from those resources, and tests them against "https://sova.si.edu/fancytree/", seeing if they return an empty treeview in SOVA. If so, the EAD ID and fancytree URL is logged in a CSV output file.
 
 ### Tests:
-- [deleteaaadigobjs_tests.py]()  //TODO: add later!
+- [deleteaaadigobjs_tests.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/tests/deleteaaadigobjs_tests.py)
 
 ### Requirements:
 - [utilities.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/utilities.py)
@@ -307,7 +307,7 @@ location_id in (49324,49338,49323,etc.)
 ### Tests
 - Tests were added for utilities.py delete_object() function.
 
-## [get_uris.py]()
+## [get_uris.py](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/python_scripts/repeatable/get_uris.py)
 This script takes a CSV of object identifiers (ref_ids (archival_objects), digital_object_ids (digital_objects), ids (for resources)), a path to the output CSV for storing fetched URIs, object type (archival_object, digital_object, resource), and a path to a log folder/directory as inputs. It then does an SQL query searching for the matching object on the identifier provided, returning the result (first result), adds to a list and writes the list to the output CSV.
 
 ### Requirements
@@ -674,7 +674,7 @@ This query counts all the digital objects with digital object types per each rep
 No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
 
 
-## [report_nmai_linked_agents-agent_person.sql]()
+## [report_nmai_linked_agents-agent_person.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_nmai_linked_agents-agent_person.sql)
 This query gets all agent_persons linked to NMAI resources and archival objects that have record IDs (authorities such as naf, viaf, wikidata) and that do not have record IDs. The original request for the script asks to exclude agent_persons with wikidata record sources, and commented out is one way to do that (via `ev.value NOT IN ('wikidata')`, but that method was returning results with agents with wikidata sources, so more troubleshooting is needed.
 
 ### Requirements:
@@ -684,7 +684,7 @@ This query gets all agent_persons linked to NMAI resources and archival objects 
 ### Tests:
 No tests, but ran against ASpacetest before running it in prod and reviewing from other team members.
 
-## [report_nmai_linked_agents-agent_corporate_entities.sql]()
+## [report_nmai_linked_agents-agent_corporate_entities.sql](https://github.com/Smithsonian/caas-aspace-scripts/blob/main/sql_scripts/report_nmai_linked_agents-corporate_entities.sql)
 This query gets all agent_corporate_entities linked to NMAI resources and archival objects that have record IDs (authorities such as naf, viaf, wikidata) and that do not have record IDs. The original request for the script asks to exclude agent_corporate_entities with wikidata record sources, and commented out is one way to do that (via `ev.value NOT IN ('wikidata')`, but that method was returning results with agents with wikidata sources, so more troubleshooting is needed.
 
 ### Requirements:
